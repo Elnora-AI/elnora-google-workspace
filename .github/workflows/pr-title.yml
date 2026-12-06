@@ -1,7 +1,8 @@
-# Lints the PR title as a Conventional Commit. Uses pull_request_target so it
-# works on fork PRs, but it only reads the PR title (a sanitized string) and
-# never checks out or executes PR code — safe as written. Do NOT add
-# actions/checkout of the PR head here.
+# Lints the PR title as a Conventional Commit. Runs on `pull_request`, not
+# `pull_request_target`: GitHub blocks `pull_request_target` in public
+# repositories by default since 2026-12-02, and this lint needs no secrets. It
+# only reads the PR title with `pull-requests: read`, which the read-only token
+# on fork and Dependabot PRs still allows.
 
 name: PR Title Lint
 
